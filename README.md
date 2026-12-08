@@ -33,7 +33,7 @@ The GIF shows the evolution mode: 50 birds play at once and the best ones get co
 
 Every 3 frames the bird looks at three numbers and runs them through a small network. It gets back two scores, one for flapping and one for waiting, and does whichever is higher.
 
-<img src="assets/flappy-brain.webp" width="100%" alt="The bird measures its distance to the next pipe, its height relative to the gap, and its speed. These go into a network with 32 hidden neurons, which outputs a score for flap and a score for wait, and the higher score wins. Stats: 3 inputs, 32 neurons, about 10 seconds to train, 0 libraries." />
+<img src="assets/flappy-net.webp" width="100%" alt="The bird measures its distance to the next pipe, its height relative to the gap, and its speed. These go into a network with 32 hidden neurons, which outputs a score for flap and a score for wait." />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/headings/how-it-learns-dark.svg" />
