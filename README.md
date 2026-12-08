@@ -41,7 +41,7 @@ Each score is the network's guess of $Q(s, a)$: the total reward the bird will c
 
 Every move goes into a replay buffer that holds the last 50,000 moves. After each move, the network trains on 32 random moves from the buffer and pushes each score toward
 
-$$y = r + \gamma \, Q_{\text{target}}\left(s',\ \arg\max_{a'} Q(s', a')\right), \qquad \gamma = 0.99$$
+$$y = r + \gamma\ Q_{\text{target}}\left(s',\ \arg\max_{a'} Q(s', a')\right), \qquad \gamma = 0.99$$
 
 where $r$ is the reward and $s'$ is the state after the move. The network picks the best next move, but a separate copy of it, refreshed every 1,000 steps, decides how good that move is. That's the "double" in Double DQN. When one network did both, it kept overrating its own moves and training swung around a lot.
 
