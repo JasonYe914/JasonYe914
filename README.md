@@ -26,28 +26,25 @@ A Flappy Bird clone where the bird teaches itself to play. Everything is plain J
 
 The GIF shows the evolution mode: 50 birds play at once and the best ones get copied into the next generation. The main mode uses reinforcement learning, where one bird learns from its own mistakes.
 
-### How a bird decides
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/headings/how-it-decides-dark.svg" />
+  <img src="assets/headings/how-it-decides-light.svg" height="22" alt="How a bird decides" />
+</picture>
 
 Every 3 frames the bird looks at three numbers and runs them through a small network. It gets back two scores, one for flapping and one for waiting, and does whichever is higher.
 
+<img src="assets/flappy-brain.webp" width="100%" alt="The bird measures its distance to the next pipe, its height relative to the gap, and its speed. These go into a network with 32 hidden neurons, which outputs a score for flap and a score for wait, and the higher score wins. Stats: 3 inputs, 32 neurons, about 10 seconds to train, 0 libraries." />
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/decides-dark.svg" />
-  <img src="assets/decides-light.svg" width="100%" alt="The network: three inputs (gap offset, pipe distance, vertical speed), a hidden layer of 32 ReLU neurons, and two outputs, Q(s, flap) and Q(s, wait). The higher score wins. Below: 3 inputs, 32 hidden neurons, 300k training steps, about 10 seconds to train, 0 libraries." />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/headings/how-it-learns-dark.svg" />
+  <img src="assets/headings/how-it-learns-light.svg" height="22" alt="How it learns" />
 </picture>
 
-### How it learns
+Trial and error. Staying alive is worth +0.1 a frame, a pipe is worth +1 and crashing is -1. Each score is the network's guess of how much reward that move leads to, and after every move the guess gets nudged toward
 
-Each score is the network's guess of $Q(s, a)$: the total reward the bird will collect if it takes action $a$ in state $s$ and keeps playing well after that. It gets +0.1 for every frame it stays alive, +1 for each pipe it passes and -1 when it crashes.
+$$Q(s, a) \leftarrow r + 0.99 \cdot Q(s', a')$$
 
-Every move goes into a replay buffer that holds the last 50,000 moves. After each move, the network trains on 32 random moves from the buffer and pushes each score toward
-
-$$y = r + \gamma\ Q_{\text{target}}\left(s',\ \arg\max_{a'} Q(s', a')\right), \qquad \gamma = 0.99$$
-
-where $r$ is the reward and $s'$ is the state after the move. The network picks the best next move, but a separate copy of it, refreshed every 1,000 steps, decides how good that move is. That's the "double" in Double DQN. When one network did both, it kept overrating its own moves and training swung around a lot.
-
-The weights then take a gradient step on the error $Q(s, a) - y$, clipped to $[-1, 1]$ so one surprising move can't throw everything off.
-
-At the start the bird moves at random almost every time, and over the first 50,000 steps that drops to 1%. Random moves only flap 10% of the time, because at 50/50 the bird kept hitting the ceiling before it ever reached a pipe.
+which is the reward it just got plus the value of its best next move $a'$. It's a Double DQN: one network picks $a'$ and a slower-updating copy scores it, which keeps training steady.
 
 <details>
 <summary><b>Run it yourself</b> (needs JDK 16 or newer)</summary>
@@ -81,12 +78,15 @@ Press <kbd>F</kbd> to speed the game up 20x.
   <tr>
     <td width="50%" valign="top">
       <a href="https://banking-ruby-tau.vercel.app">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/bankview-dark.webp" />
-          <img src="assets/bankview-light.webp" width="100%" alt="BankView's sign-in page beside its dashboard of balances and recent transactions" />
-        </picture>
+        <img src="assets/projects/bankview.webp" width="100%" alt="BankView's sign-in page beside its dashboard of balances and recent transactions" />
       </a>
-      <h3>BankView</h3>
+      <br />
+      <br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/headings/bankview-dark.svg" />
+        <img src="assets/headings/bankview-light.svg" height="18" alt="BankView" />
+      </picture>
+      <br />
       <sub>Sep 2026 · Personal project</sub>
       <p>A dashboard that puts accounts from different banks in one place. You can see balances and transactions, link new banks, and transfer money to other users. It runs on sandbox data, so no real money is involved.</p>
       <p>
@@ -100,12 +100,15 @@ Press <kbd>F</kbd> to speed the game up 20x.
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/JasonYe914/QHacks2026">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/wayfinder-dark.webp" />
-          <img src="assets/wayfinder-light.webp" width="100%" alt="The Wayfinder logo: a winding road leading up to an arrow" />
-        </picture>
+        <img src="assets/projects/wayfinder.webp" width="100%" alt="The Wayfinder logo: a winding road leading up to an arrow" />
       </a>
-      <h3>Wayfinder</h3>
+      <br />
+      <br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/headings/wayfinder-dark.svg" />
+        <img src="assets/headings/wayfinder-light.svg" height="18" alt="Wayfinder" />
+      </picture>
+      <br />
       <sub>Feb 2026 · QHacks 2026</sub>
       <p>You enter a big goal, like becoming a software engineer, and it builds a roadmap of milestones. A step unlocks once the steps before it are done, and you finish a step by uploading a photo, file or link as proof.</p>
       <p>
@@ -119,12 +122,15 @@ Press <kbd>F</kbd> to speed the game up 20x.
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/Jayadeep-Sayani/uottahack8">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/getinto-dark.webp" />
-          <img src="assets/getinto-light.webp" width="100%" alt="The Get-Into.Tech app icon: a white target on a violet square" />
-        </picture>
+        <img src="assets/projects/getinto.webp" width="100%" alt="The Get-Into.Tech app icon: a white target on a violet square" />
       </a>
-      <h3>Get-Into.Tech</h3>
+      <br />
+      <br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/headings/getinto-dark.svg" />
+        <img src="assets/headings/getinto-light.svg" height="18" alt="Get-Into.Tech" />
+      </picture>
+      <br />
       <sub>Jan 2026 · uOttaHack 8 · Team of four</sub>
       <p>Interview practice with AI feedback. You answer questions on camera, it analyzes your speech, eye contact and word choice, and then it gives you spoken feedback.</p>
       <p>
@@ -138,12 +144,15 @@ Press <kbd>F</kbd> to speed the game up 20x.
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/JasonYe914/ValorantTeamSelect">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/valorant-dark.webp" />
-          <img src="assets/valorant-light.webp" width="100%" alt="The home page: VCT Champions 2025 in large gold lettering on black" />
-        </picture>
+        <img src="assets/projects/valorant.webp" width="100%" alt="The home page: VCT Champions 2025 in large gold lettering on black" />
       </a>
-      <h3>Valorant Team Select</h3>
+      <br />
+      <br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/headings/valorant-dark.svg" />
+        <img src="assets/headings/valorant-light.svg" height="18" alt="Valorant Team Select" />
+      </picture>
+      <br />
       <sub>Sep 2025 · Personal project</sub>
       <p>A team builder for Valorant pros, like the one in FIFA. You search players by name, team, agent or stats and pick five for your team.</p>
       <p>
